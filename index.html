@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    #container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+    }
+</style>
+
+<body>
+    <div id="container">
+        <button id="btn">Click to listen Music</button>
+    </div>
+</body>
+<script>
+    const url = 'https://poetrydb.org/title/Ozymandias/lines.json';
+    const container = document.getElementById("container");
+    async function addNewMusic() {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data)
+        for (let i = 0; i < 14; i++) {
+            const poems = document.createElement("div")
+            poems.innerHTML = `
+            <strong>${data[0].lines[i]}</strong>`
+            container.appendChild(poems)
+        }
+    }
+    const btn = document.getElementById("btn").addEventListener("click", addNewMusic)
+</script>
+
+</html>
